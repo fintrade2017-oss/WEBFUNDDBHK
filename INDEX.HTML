@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDHK INVESTMENT FUND | Tu Socio en la Prosperidad Global</title>
+    
+    <!-- Google Fonts: Montserrat para encabezados, Lato para cuerpo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        :root {
+            --primary-color: #003366; /* Azul Marino */
+            --secondary-color: #f0c14b; /* Dorado/Amarillo */
+            --text-color: #333;
+            --light-bg-color: #f4f7f6;
+            --white-color: #ffffff;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--white-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; text-align: center; margin-bottom: 40px; }
+        h3 { font-size: 1.8rem; color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px; margin-top: 40px;}
+        
+        p { margin-bottom: 20px; }
+        
+        ul { list-style: none; padding-left: 0; }
+        ul li {
+            background: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="%23f0c14b"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>') no-repeat left center;
+            padding-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--light-bg-color);
+        }
+
+        /* --- CABECERA Y NAVEGACIÓN --- */
+        .main-header {
+            background: var(--white-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            background: none;
+            padding: 0;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-family: var(--font-heading);
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* --- SELECTOR DE IDIOMA --- */
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 5px 12px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active, .lang-btn:hover {
+            background: var(--primary-color);
+            color: var(--white-color);
+        }
+        
+        /* --- SECCIÓN HERO (INICIO) --- */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('IMAGES/MUNDO.png') no-repeat center center/cover;
+            color: var(--white-color);
+            text-align: center;
+            padding: 180px 0 120px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            color: var(--white-color);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* --- SECCIÓN DE IMÁGENES --- */
+        .image-showcase {
+            text-align: center;
+            padding: 40px 0;
+        }
+        .image-showcase img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 20px;
+            transition: transform 0.3s ease;
+        }
+        .image-showcase img:hover {
+            transform: scale(1.05);
+        }
+        
+        /* --- SECCIÓN ESPECIAL SOTRATEC --- */
+        .sotratec-highlight {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px auto;
+            max-width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .sotratec-highlight h2 {
+            color: var(--secondary-color);
+            border: none;
+            padding: 0;
+        }
+        .sotratec-highlight img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 3px solid var(--secondary-color);
+        }
+        
+        /* --- VIDEO --- */
+        .video-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .video-container video {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        .main-footer {
+            background-color: var(--primary-color);
+            color: var(--light-bg-color);
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .main-footer p {
+            margin-bottom: 10px;
+        }
+        .main-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .main-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav ul li {
+                margin: 5px 10px;
+            }
+            .hero h1 { font-size: 2.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.5rem; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =================== CABECERA =================== -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="#inicio" class="logo">
+                <img src="IMAGES/LOGO.png" alt="BDHK INVESTMENT FUND Logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" data-translate="nav_home">Inicio</a></li>
+                    <li><a href="#servicios" data-translate="nav_services">Servicios</a></li>
+                    <li><a href="#por-que-elegirnos" data-translate="nav_why">Por Qué Elegirnos</a></li>
+                    <li><a href="#filosofia" data-translate="nav_philosophy">Filosofía</a></li>
+                    <li><a href="#contacto" data-translate="nav_contact">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('es')">ES</button>
+                <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" onclick="setLanguage('ru')">RU</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- =================== SECCIÓN INICIO =================== -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <h1 data-translate="hero_headline">FONDO BDHK: Impulsando la prosperidad global mediante finanzas estratégicas</h1>
+                <p data-translate="hero_body">En BDHK FUND, descubrimos oportunidades de inversión inigualables y ofrecemos soluciones financieras integrales diseñadas para gobiernos, asociaciones público-privadas (APP), instituciones financieras líderes y corporaciones ambiciosas de todo el mundo. Como orgullosos agentes del prestigioso Banco de China, combinamos a la perfección el poder financiero global con la inteligencia de mercado local, brindándole solidez y precisión en cada inversión.</p>
+                <div class="tagline" data-translate="hero_tagline">La innovación adquiere riqueza y soluciones financieras sostenibles.</div>
+            </div>
+        </section>
+        
+        <section class="video-container">
+            <video autoplay muted loop playsinline>
+                <source src="VIDEO/VLOGO.MP4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </section>
+
+        <!-- =================== SECCIÓN SERVICIOS =================== -->
+        <section id="servicios">
+            <div class="container">
+                <h2 data-translate="services_title">LO QUE HACEMOS: Nuestras Soluciones Integrales</h2>
+                
+                <div class="image-showcase">
+                    <img src="IMAGES/PROYECTOS.png" alt="Imagen de proyectos de infraestructura a gran escala.">
+                </div>
+
+                <h3 data-translate="services_proj_title">Financiación de proyectos: impulsando proyectos transformadores en todo el mundo</h3>
+                <p data-translate="services_proj_body">Como uno de los grupos de financiación de proyectos más grandes y con mayor experiencia del mundo, BDHK FUND es su socio indispensable para hacer realidad proyectos ambiciosos. Con una red global de más de 300 especialistas dedicados, ofrecemos una experiencia financiera, técnica y legal inigualable en diversas jurisdicciones. Invertimos estratégicamente en una amplia gama de sectores, impulsando tanto a empresas establecidas como a negocios dinámicos con visión de crecimiento en todo el mundo.</p>
+                <p data-translate="services_proj_expertise">Nuestra experiencia en acción: Nos especializamos en proyectos gubernamentales, iniciativas de Asociación Público-Privada (APP) y proyectos corporativos complejos. Nuestra amplia gama de servicios de banca de inversión y gestión de proyectos guía su proyecto desde su concepción inicial hasta su exitosa finalización y más allá. Evaluamos meticulosamente y gestionamos proactivamente las múltiples variables que influyen en los resultados del proyecto, incluyendo los complejos riesgos políticos, sociales, legales y operativos inherentes a las transacciones transfronterizas a gran escala.</p>
+                
+                <h3 data-translate="services_corp_title">Finanzas corporativas / Optimización de la estructura de capital: Arquitectura financiera estratégica</h3>
+                <p data-translate="services_corp_body">Desbloquee una agilidad financiera superior y un crecimiento sostenido con la experiencia de BDHK FUND en finanzas corporativas y optimización de la estructura de capital. Una capitalización corporativa óptima, lograda mediante la obtención y redistribución estratégica de capital, impulsa la diversificación del riesgo de renta variable, mejora significativamente el flujo de caja y acelera la trayectoria de crecimiento deseada.</p>
+                
+                <h3 data-translate="services_struct_title">Finanzas estructuradas: soluciones innovadoras para desafíos complejos</h3>
+                <p data-translate="services_struct_body">Navegue por el complejo panorama financiero actual con la innovadora experiencia de BDHK FUND en finanzas estructuradas. Nuestro equipo especializado colabora estrechamente con nuestras divisiones de Banca de Inversión y Gestión Patrimonial Global, lo que permite a los clientes captar capital mediante estructuras innovadoras y, al mismo tiempo, crear productos de inversión de bajo riesgo para nuestros inversores más exigentes.</p>
+                
+                <h3 data-translate="services_private_title">Servicios de banca privada: su puerta de entrada a una gestión financiera de élite</h3>
+                <p data-translate="services_private_body">Experimente la máxima experiencia en gestión patrimonial personalizada con los servicios integrales de banca privada premium de BDHK FUND. Nuestro equipo de atención al cliente de banca privada se basa en una amplia experiencia y profundos conocimientos para ofrecer soluciones a medida y un soporte inigualable.</p>
+            </div>
+        </section>
+
+        <!-- =================== SECCIÓN ESPECIAL SOTRATEC =================== -->
+        <section>
+            <div class="container">
+                <div class="sotratec-highlight">
+                    <h2 data-translate="sotratec_title">NUESTRO SOCIO ESTRATÉGICO EXCLUSIVO</h2>
+                    <p data-translate="sotratec_text">SOTRATEC es la comercializadora única y autorizada de BDHK INVESTMENT FUND, garantizando el acceso exclusivo a nuestras oportunidades de inversión.</p>
+                    <img src="IMAGES/SOTCOM.png" alt="SOTRATEC (Private Project Management Company) - 100% COMMERCIALIZATION OF BDHK INVESTMENT FUND">
+                </div>
+            </div>
+        </section>
+        
+        <!-- =================== SECCIÓN IMÁGENES DE OFICINA =================== -->
+        <section>
+            <div class="container">
+                <div class="image-showcase">
+                    <img src="IMAGES/ACUERDO.png" alt="Celebración de un acuerdo en la oficina de BDHK.">
+                    <img src="IMAGES/ANALISTAS.png" alt="Analistas trabajando en la oficina abierta de BDHK.">
+                    <img src="IMAGES/FIRMA.png" alt="Reunión de firma en la sala de juntas de BDHK.">
+                </div>
+            </div>
+        </section>
+
+        <!-- =================== SECCIÓN POR QUÉ ELEGIRNOS =================== -->
+        <section id="por-que-elegirnos">
+            <div class="container">
+                <h2 data-translate="why_title">Experiencia inigualable, adaptada a su éxito</h2>
+                <p data-translate="why_body">Elegir BDHK FUND significa asociarse con un equipo que comprende a la perfección sus aspiraciones financieras. Nuestro equipo de operaciones está formado por expertos con amplia experiencia que ofrecen servicios personalizados de fideicomiso familiar, inversión en fondos, banca privada y gestión integral de capital, tanto a instituciones financieras exigentes como a personas con un alto patrimonio.</p>
+                <p data-translate="why_body2">No creemos en soluciones universales. Personalizamos meticulosamente estrategias de inversión diversificadas para que se adapten perfectamente a sus necesidades específicas, aprovechando nuestros inigualables recursos en el sector y una gestión profesional de primer nivel para optimizar agresivamente su potencial patrimonial. Su crecimiento financiero es nuestra prioridad.</p>
+            </div>
+        </section>
+
+        <!-- =================== SECCIÓN FILOSOFÍA Y VALORES =================== -->
+        <section id="filosofia">
+            <div class="container">
+                <h2 data-translate="philosophy_title">Nuestros principios rectores: Innovación, integridad, impacto</h2>
+                <p data-translate="philosophy_body">Nuestra filosofía inquebrantable en BDHK FUND es simple pero profunda: lograr una revalorización de activos estable y duradera para nuestros clientes. Defendemos los principios atemporales de la gestión patrimonial, la gestión de capital y el fideicomiso familiar, garantizando su evolución y eficacia continuas a lo largo de las generaciones.</p>
+                
+                <h3 data-translate="philosophy_vision">Nuestra visión: Ser pioneros en el futuro de las finanzas</h3>
+                <p data-translate="philosophy_vision_body">Buscamos incansablemente la innovación revolucionaria y el progreso continuo. Al integrar a la perfección el pensamiento de vanguardia en tecnología y finanzas, desafiamos con audacia las convenciones y abrimos nuevos y vastos horizontes en los servicios financieros.</p>
+                
+                <h3 data-translate="philosophy_mission">Nuestra Misión: Potenciar la Prosperidad, Garantizar la Responsabilidad</h3>
+                <p data-translate="philosophy_mission_body">Mediante una gestión financiera precisa y una asignación estratégica de activos, empoderamos a nuestros clientes no solo para que alcancen sus objetivos financieros, sino también para que aumenten continuamente su patrimonio. Más allá de las ganancias, estamos profundamente comprometidos con la responsabilidad social...</p>
+            </div>
+        </section>
+
+        <!-- =================== SECCIÓN CONTACTO =================== -->
+        <section id="contacto">
+            <div class="container">
+                <h2 data-translate="contact_title">Conéctese con nosotros: su viaje hacia el éxito financiero comienza aquí</h2>
+                <p data-translate="contact_body">¿Listo para descubrir cómo BDHK FUND puede impulsar tu futuro financiero? Para más información sobre nuestros productos innovadores y servicios integrales, o para hablar directamente con un representante, no dudes en contactarnos. Te conectaremos a la brevedad con el especialista o socio adecuado, listo para guiarte.</p>
+                <p><strong data-translate="contact_address_label">Sede del Fondo BDHK:</strong> <span data-translate="contact_address">[Inserte la dirección completa aquí]</span></p>
+                <p><strong data-translate="contact_phone_label">Teléfono:</strong> <span data-translate="contact_phone">[Inserte el número de teléfono aquí]</span></p>
+                <p><strong data-translate="contact_email_label">Correo electrónico:</strong> <span data-translate="contact_email">[Inserte la dirección de correo electrónico aquí]</span></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- =================== PIE DE PÁGINA =================== -->
+    <footer class="main-footer">
+        <p>&copy; 2025 BDHK INVESTMENT FUND. All Rights Reserved.</p>
+        <p data-translate="footer_text">Un socio en la prosperidad global.</p>
+    </footer>
+
+    <script>
+        // --- TRADUCCIONES ---
+        const translations = {
+            es: {
+                nav_home: "Inicio",
+                nav_services: "Servicios",
+                nav_why: "Por Qué Elegirnos",
+                nav_philosophy: "Filosofía",
+                nav_contact: "Contacto",
+                hero_headline: "FONDO BDHK: Impulsando la prosperidad global mediante finanzas estratégicas",
+                hero_body: "En BDHK FUND, descubrimos oportunidades de inversión inigualables y ofrecemos soluciones financieras integrales diseñadas para gobiernos, asociaciones público-privadas (APP), instituciones financieras líderes y corporaciones ambiciosas de todo el mundo. Como orgullosos agentes del prestigioso Banco de China, combinamos a la perfección el poder financiero global con la inteligencia de mercado local, brindándole solidez y precisión en cada inversión.",
+                hero_tagline: "La innovación adquiere riqueza y soluciones financieras sostenibles.",
+                services_title: "LO QUE HACEMOS: Nuestras Soluciones Integrales",
+                services_proj_title: "Financiación de proyectos: impulsando proyectos transformadores en todo el mundo",
+                services_proj_body: "Como uno de los grupos de financiación de proyectos más grandes y con mayor experiencia del mundo, BDHK FUND es su socio indispensable para hacer realidad proyectos ambiciosos. Con una red global de más de 300 especialistas dedicados, ofrecemos una experiencia financiera, técnica y legal inigualable en diversas jurisdicciones. Invertimos estratégicamente en una amplia gama de sectores, impulsando tanto a empresas establecidas como a negocios dinámicos con visión de crecimiento en todo el mundo.",
+                services_proj_expertise: "Nuestra experiencia en acción: Nos especializamos en proyectos gubernamentales, iniciativas de Asociación Público-Privada (APP) y proyectos corporativos complejos. Nuestra amplia gama de servicios de banca de inversión y gestión de proyectos guía su proyecto desde su concepción inicial hasta su exitosa finalización y más allá. Evaluamos meticulosamente y gestionamos proactivamente las múltiples variables que influyen en los resultados del proyecto, incluyendo los complejos riesgos políticos, sociales, legales y operativos inherentes a las transacciones transfronterizas a gran escala.",
+                services_corp_title: "Finanzas corporativas / Optimización de la estructura de capital: Arquitectura financiera estratégica",
+                services_corp_body: "Desbloquee una agilidad financiera superior y un crecimiento sostenido con la experiencia de BDHK FUND en finanzas corporativas y optimización de la estructura de capital. Una capitalización corporativa óptima, lograda mediante la obtención y redistribución estratégica de capital, impulsa la diversificación del riesgo de renta variable, mejora significativamente el flujo de caja y acelera la trayectoria de crecimiento deseada.",
+                services_struct_title: "Finanzas estructuradas: soluciones innovadoras para desafíos complejos",
+                services_struct_body: "Navegue por el complejo panorama financiero actual con la innovadora experiencia de BDHK FUND en finanzas estructuradas. Nuestro equipo especializado colabora estrechamente con nuestras divisiones de Banca de Inversión y Gestión Patrimonial Global, lo que permite a los clientes captar capital mediante estructuras innovadoras y, al mismo tiempo, crear productos de inversión de bajo riesgo para nuestros inversores más exigentes.",
+                services_private_title: "Servicios de banca privada: su puerta de entrada a una gestión financiera de élite",
+                services_private_body: "Experimente la máxima experiencia en gestión patrimonial personalizada con los servicios integrales de banca privada premium de BDHK FUND. Nuestro equipo de atención al cliente de banca privada se basa en una amplia experiencia y profundos conocimientos para ofrecer soluciones a medida y un soporte inigualable.",
+                sotratec_title: "NUESTRO SOCIO ESTRATÉGICO EXCLUSIVO",
+                sotratec_text: "SOTRATEC es la comercializadora única y autorizada de BDHK INVESTMENT FUND, garantizando el acceso exclusivo a nuestras oportunidades de inversión.",
+                why_title: "Experiencia inigualable, adaptada a su éxito",
+                why_body: "Elegir BDHK FUND significa asociarse con un equipo que comprende a la perfección sus aspiraciones financieras. Nuestro equipo de operaciones está formado por expertos con amplia experiencia que ofrecen servicios personalizados de fideicomiso familiar, inversión en fondos, banca privada y gestión integral de capital, tanto a instituciones financieras exigentes como a personas con un alto patrimonio.",
+                why_body2: "No creemos en soluciones universales. Personalizamos meticulosamente estrategias de inversión diversificadas para que se adapten perfectamente a sus necesidades específicas, aprovechando nuestros inigualables recursos en el sector y una gestión profesional de primer nivel para optimizar agresivamente su potencial patrimonial. Su crecimiento financiero es nuestra prioridad.",
+                philosophy_title: "Nuestros principios rectores: Innovación, integridad, impacto",
+                philosophy_body: "Nuestra filosofía inquebrantable en BDHK FUND es simple pero profunda: lograr una revalorización de activos estable y duradera para nuestros clientes. Defendemos los principios atemporales de la gestión patrimonial, la gestión de capital y el fideicomiso familiar, garantizando su evolución y eficacia continuas a lo largo de las generaciones.",
+                philosophy_vision: "Nuestra visión: Ser pioneros en el futuro de las finanzas",
+                philosophy_vision_body: "Buscamos incansablemente la innovación revolucionaria y el progreso continuo. Al integrar a la perfección el pensamiento de vanguardia en tecnología y finanzas, desafiamos con audacia las convenciones y abrimos nuevos y vastos horizontes en los servicios financieros.",
+                philosophy_mission: "Nuestra Misión: Potenciar la Prosperidad, Garantizar la Responsabilidad",
+                philosophy_mission_body: "Mediante una gestión financiera precisa y una asignación estratégica de activos, empoderamos a nuestros clientes no solo para que alcancen sus objetivos financieros, sino también para que aumenten continuamente su patrimonio. Más allá de las ganancias, estamos profundamente comprometidos con la responsabilidad social...",
+                contact_title: "Conéctese con nosotros: su viaje hacia el éxito financiero comienza aquí",
+                contact_body: "¿Listo para descubrir cómo BDHK FUND puede impulsar tu futuro financiero? Para más información sobre nuestros productos innovadores y servicios integrales, o para hablar directamente con un representante, no dudes en contactarnos. Te conectaremos a la brevedad con el especialista o socio adecuado, listo para guiarte.",
+                contact_address_label: "Sede del Fondo BDHK:",
+                contact_address: "[Inserte la dirección completa aquí]",
+                contact_phone_label: "Teléfono:",
+                contact_phone: "[Inserte el número de teléfono aquí]",
+                contact_email_label: "Correo electrónico:",
+                contact_email: "[Inserte la dirección de correo electrónico aquí]",
+                footer_text: "Un socio en la prosperidad global."
+            },
+            en: {
+                nav_home: "Home",
+                nav_services: "Services",
+                nav_why: "Why Choose Us",
+                nav_philosophy: "Philosophy",
+                nav_contact: "Contact",
+                hero_headline: "BDHK FUND: Driving Global Prosperity Through Strategic Finance",
+                hero_body: "At BDHK FUND, we discover unparalleled investment opportunities and offer comprehensive financial solutions designed for governments, public-private partnerships (PPPs), leading financial institutions, and ambitious corporations worldwide. As proud agents of the prestigious Bank of China, we perfectly blend global financial power with local market intelligence, providing you with solidity and precision in every investment.",
+                hero_tagline: "Innovation begets wealth and sustainable financial solutions.",
+                services_title: "WHAT WE DO: Our Comprehensive Solutions",
+                services_proj_title: "Project Finance: Powering Transformative Projects Worldwide",
+                services_proj_body: "As one of the world's largest and most experienced project financing groups, BDHK FUND is your indispensable partner for bringing ambitious projects to life. With a global network of over 300 dedicated specialists, we offer unparalleled financial, technical, and legal expertise across various jurisdictions. We strategically invest in a wide range of sectors, driving both established companies and dynamic businesses with a vision for growth across the globe.",
+                services_proj_expertise: "Our Expertise in Action: We specialize in government projects, Public-Private Partnership (PPP) initiatives, and complex corporate projects. Our broad range of investment banking and project management services guides your project from its initial conception to its successful completion and beyond. We meticulously evaluate and proactively manage the multiple variables influencing project outcomes, including the complex political, social, legal, and operational risks inherent in large-scale cross-border transactions.",
+                services_corp_title: "Corporate Finance / Capital Structure Optimization: Strategic Financial Architecture",
+                services_corp_body: "Unlock superior financial agility and sustained growth with BDHK FUND's expertise in corporate finance and capital structure optimization. An optimal corporate capitalization, achieved through strategic capital raising and redistribution, drives equity risk diversification, significantly enhances cash flow, and accelerates your desired growth trajectory.",
+                services_struct_title: "Structured Finance: Innovative Solutions for Complex Challenges",
+                services_struct_body: "Navigate today's complex financial landscape with BDHK FUND's innovative expertise in structured finance. Our specialized team collaborates closely with our Investment Banking and Global Wealth Management divisions, enabling clients to raise capital through innovative structures while creating low-risk investment products for our most demanding investors.",
+                services_private_title: "Private Banking Services: Your Gateway to Elite Financial Management",
+                services_private_body: "Experience the ultimate in personalized wealth management with BDHK FUND's comprehensive premium private banking services. Our private banking client service team is built on extensive experience and deep knowledge to deliver tailored solutions and unparalleled support.",
+                sotratec_title: "OUR EXCLUSIVE STRATEGIC PARTNER",
+                sotratec_text: "SOTRATEC is the sole and authorized marketer of BDHK INVESTMENT FUND, guaranteeing exclusive access to our investment opportunities.",
+                why_title: "Unmatched Expertise, Tailored to Your Success",
+                why_body: "Choosing BDHK FUND means partnering with a team that perfectly understands your financial aspirations. Our operations team is comprised of experts with extensive experience, offering personalized family trust, fund investment, private banking, and comprehensive capital management services to both demanding financial institutions and high-net-worth individuals.",
+                why_body2: "We don't believe in one-size-fits-all solutions. We meticulously customize diversified investment strategies to perfectly fit your specific needs, leveraging our unrivaled industry resources and first-class professional management to aggressively optimize your wealth potential. Your financial growth is our priority.",
+                philosophy_title: "Our Guiding Principles: Innovation, Integrity, Impact",
+                philosophy_body: "Our unwavering philosophy at BDHK FUND is simple yet profound: to achieve stable and lasting asset revaluation for our clients. We champion the timeless principles of wealth management, capital management, and family trusts, ensuring their continued evolution and effectiveness across generations.",
+                philosophy_vision: "Our Vision: Pioneering the Future of Finance",
+                philosophy_vision_body: "We relentlessly seek revolutionary innovation and continuous progress. By seamlessly integrating cutting-edge technology and finance thinking, we boldly challenge conventions and open new, vast horizons in financial services.",
+                philosophy_mission: "Our Mission: Empower Prosperity, Ensure Responsibility",
+                philosophy_mission_body: "Through precise financial management and strategic asset allocation, we empower clients not only to achieve their financial goals but also to continuously increase their wealth. Beyond profits, we are deeply committed to social responsibility...",
+                contact_title: "Connect With Us: Your Journey to Financial Success Starts Here",
+                contact_body: "Ready to discover how BDHK FUND can power your financial future? For more information on our innovative products and comprehensive services, or to speak directly with a representative, do not hesitate to contact us. We will connect you shortly with the right specialist or partner, ready to guide you.",
+                contact_address_label: "BDHK FUND Headquarters:",
+                contact_address: "[Insert full address here]",
+                contact_phone_label: "Phone:",
+                contact_phone: "[Insert phone number here]",
+                contact_email_label: "Email:",
+                contact_email: "[Insert email address here]",
+                footer_text: "A partner in global prosperity."
+            },
+            ru: {
+                nav_home: "Главная",
+                nav_services: "Услуги",
+                nav_why: "Почему мы",
+                nav_philosophy: "Философия",
+                nav_contact: "Контакты",
+                hero_headline: "ФОНД BDHK: Содействие глобальному процветанию через стратегические финансы",
+                hero_body: "В BDHK FUND мы открываем беспрецедентные инвестиционные возможности и предлагаем комплексные финансовые решения, разработанные для правительств, государственно-частных партнерств (ГЧП), ведущих финансовых институтов и амбициозных корпораций по всему миру. Будучи гордыми агентами престижного Банка Китая, мы идеально сочетаем глобальную финансовую мощь с интеллектом местного рынка, обеспечивая вам прочность и точность в каждой инвестиции.",
+                hero_tagline: "Инновации порождают богатство и устойчивые финансовые решения.",
+                services_title: "ЧТО МЫ ДЕЛАЕМ: Наши комплексные решения",
+                services_proj_title: "Проектное финансирование: Реализация трансформационных проектов по всему миру",
+                services_proj_body: "Как одна из крупнейших и наиболее опытных групп проектного финансирования в мире, BDHK FUND является вашим незаменимым партнером в воплощении амбициозных проектов в жизнь. С глобальной сетью из более чем 300 посвященных специалистов мы предлагаем непревзойденный финансовый, технический и юридический опыт в различных юрисдикциях. Мы стратегически инвестируем в широкий спектр отраслей, способствуя развитию как устоявшихся компаний, так и динамичного бизнеса с видением роста по всему миру.",
+                services_proj_expertise: "Наш опыт в действии: Мы специализируемся на государственных проектах, инициативах в области государственно-частных партнерств (ГЧП) и сложных корпоративных проектах. Наш широкий спектр услуг инвестиционного банкинга и управления проектами ведет ваш проект от первоначальной концепции до успешного завершения и далее. Мы тщательно оцениваем и активно управляем множеством переменных, влияющих на результаты проекта, включая сложные политические, социальные, юридические и операционные риски, присущие крупномасштабным трансграничным транзакциям.",
+                services_corp_title: "Корпоративные финансы / Оптимизация структуры капитала: Стратегическая финансовая архитектура",
+                services_corp_body: "Откройте для себя превосходную финансовую гибкость и устойчивый рост с опытом BDHK FUND в области корпоративных финансов и оптимизации структуры капитала. Оптимальная капитализация компании, достигаемая за счет стратегического привлечения и перераспределения капитала, способствует диверсификации рисков акционерного капитала, значительно улучшает денежный поток и ускоряет желаемую траекторию роста.",
+                services_struct_title: "Структурированные финансы: Инновационные решения для сложных задач",
+                services_struct_body: "Навигируйте по сегодняшней сложной финансовой среде с инновационным опытом BDHK FUND в области структурированных финансов. Наша специализированная команда тесно сотрудничает с нашими подразделениями инвестиционного банкинга и глобального управления богатством, что позволяет клиентам привлекать капитал через инновационные структуры и одновременно создавать инвестиционные продукты с низким уровнем риска для наших самых требовательных инвесторов.",
+                services_private_title: "Услуги частного банкинга: Ваш путь к элитному финансовому менеджменту",
+                services_private_body: "Почувствуйте высочайший опыт персонализированного управления состоянием с помощью комплексных премиальных услуг частного банкинга от BDHK FUND. Наша команда по обслуживанию клиентов частного банкинга основана на обширном опыте и глубоких знаниях для предоставления индивидуальных решений и непревзойденной поддержки.",
+                sotratec_title: "НАШ ЭКСКЛЮЗИВНЫЙ СТРАТЕГИЧЕСКИЙ ПАРТНЕР",
+                sotratec_text: "SOTRATEC является единственным и уполномоченным маркетологом BDHK INVESTMENT FUND, гарантируя эксклюзивный доступ к нашим инвестиционным возможностям.",
+                why_title: "Непревзойденный опыт, адаптированный к вашему успеху",
+                why_body: "Выбор BDHK FUND означает партнерство с командой, которая идеально понимает ваши финансовые устремления. Наша операционная команда состоит из экспертов с обширным опытом, предлагающих персонализированные услуги по семейным трастам, инвестициям в фонды, частному банкингу и комплексному управлению капиталом как требовательным финансовым институтам, так и состоятельным частным лицам.",
+                why_body2: "Мы не верим в универсальные решения. Мы тщательно настраиваем диверсифицированные инвестиционные стратегии, чтобы они идеально соответствовали вашим конкретным потребностям, используя наши непревзойденные отраслевые ресурсы и первоклассный профессиональный менеджмент для агрессивной оптимизации вашего потенциала богатства. Ваш финансовый рост — наш приоритет.",
+                philosophy_title: "Наши руководящие принципы: Инновации, честность, влияние",
+                philosophy_body: "Наша непоколебимая философия в BDHK FUND проста, но глубока: достижение стабильной и долгосрочной переоценки активов для наших клиентов. Мы отстаиваем вечные принципы управления богатством, управления капиталом и семейных трастов, обеспечивая их непрерывное развитие и эффективность на протяжении поколений.",
+                philosophy_vision: "Наше видение: Пионеры будущего финансов",
+                philosophy_vision_body: "Мы неустанно ищем революционные инновации и постоянный прогресс. Бесшовно интегрируя передовые идеи в области технологий и финансов, мы смело бросаем вызов условностям и открываем новые, обширные горизонты в финансовых услугах.",
+                philosophy_mission: "Наша миссия: Расширение возможностей для процветания, обеспечение ответственности",
+                philosophy_mission_body: "Посредством точного финансового менеджмента и стратегического распределения активов мы расширяем возможности клиентов не только для достижения их финансовых целей, но и для постоянного увеличения их капитала. Помимо прибыли, мы глубоко привержены социальной ответственности...",
+                contact_title: "Свяжитесь с нами: Ваш путь к финансовому успеху начинается здесь",
+                contact_body: "Готовы узнать, как BDHK FUND может обеспечить ваше финансовое будущее? Для получения дополнительной информации о наших инновационных продуктах и комплексных услугах или для прямого разговора с представителем, не стесняйтесь связаться с нами. Мы свяжем вас в кратчайшие сроки с нужным специалистом или партнером, готовым помочь вам.",
+                contact_address_label: "Штаб-квартира Фонда BDHK:",
+                contact_address: "[Введите полный адрес здесь]",
+                contact_phone_label: "Телефон:",
+                contact_phone: "[Введите номер телефона здесь]",
+                contact_email_label: "Электронная почта:",
+                contact_email: "[Введите адрес электронной почты здесь]",
+                footer_text: "Партнер в глобальном процветании."
+            }
+        };
+
+        // --- FUNCIÓN PARA CAMBIAR IDIOMA ---
+        function setLanguage(lang) {
+            // Actualizar botones activos
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Actualizar atributo lang en HTML
+            document.documentElement.lang = lang;
+
+            // Actualizar todos los elementos con data-translate
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
